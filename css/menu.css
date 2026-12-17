@@ -153,6 +153,7 @@
 }
 
 .dish-descriptions {
+    /* Cette déclaration commune reste séparée des règles spécifiques aux écrans. */
     margin: 12px 0 0;
     padding-left: 22px;
     font-size: 13px;
@@ -192,6 +193,7 @@
 /* ============================= */
 
 @media (min-width: 700px) {
+    /* Réglages desktop : les propriétés générales sont agrandies ou espacées davantage. */
     /* Sur grands écrans, les contenus deviennent plus larges et aérés. */
     .menu {
         padding: 55px 8% 130px;

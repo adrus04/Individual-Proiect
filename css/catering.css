@@ -12,6 +12,7 @@
     background-color: #d6cdc2;
 }
 
+/* Ajustement spécifique aux grands écrans : le contenu reste lisible et décalé. */
 .catering-content {
     /* Centre le texte tout en limitant sa largeur pour une bonne lisibilité. */
     width: min(600px, 88%);

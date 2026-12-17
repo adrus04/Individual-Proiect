@@ -89,6 +89,7 @@
 /* ===== GRANDS ÉCRANS (700px et +) ===== */
 
 @media (min-width: 700px) {
+    /* Réutilisation responsive : les règles générales sont complétées pour les grands écrans. */
 
     .about-page {
         --about-header-height: 172px; /* Variable pour la hauteur du header */

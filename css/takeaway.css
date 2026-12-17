@@ -127,6 +127,7 @@
 }
 
 @media (max-width: 699px) {
+    /* Ajustements mobiles : les blocs deviennent plus étroits et les photos passent en colonne. */
     .takeaway-page .subpage-header {
         height: 100px;
         min-height: 100px;

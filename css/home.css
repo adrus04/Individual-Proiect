@@ -459,6 +459,7 @@ footer .footer-book-button:hover {
 }
 
 @media (max-width: 699px) {
+    /* Overrides responsive : ces règles remplacent uniquement les valeurs générales sur mobile. */
     .about + .menu {
         padding-top: 75px;
     }

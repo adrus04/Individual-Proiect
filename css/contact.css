@@ -93,6 +93,7 @@
 }
 
 @media (max-width: 699px) {
+    /* Ajustements mobiles : ces valeurs remplacent celles déclarées pour tous les écrans. */
     .contact-content {
         margin-top: 0;
         font-size: 15px;
