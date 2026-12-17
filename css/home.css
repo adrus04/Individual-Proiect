@@ -1,4 +1,5 @@
 * {
+    /* Applique les dimensions demandées à l'élément entier, bordures et espacements compris. */
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -23,6 +24,7 @@
 }
 
 .site-navigation {
+    /* La barre reste visible en haut pendant le défilement. */
     position: fixed;
     top: 0;
     left: 0;
@@ -44,6 +46,7 @@
 }
 
 .subpage-header .site-navigation {
+    /* Sur les sous-pages, la barre utilise une couleur opaque avant le défilement. */
     right: 0;
     height: 140px;
     min-height: 140px;
@@ -54,6 +57,7 @@
 
 /* IMAGE DE FOND */
 .header-background {
+    /* inset: 0 étire l'image sur les quatre côtés du conteneur header. */
     position: absolute;
     inset: 0;
 
@@ -116,6 +120,7 @@
 
 .nav-burger::before,
 .nav-burger::after {
+    /* Les deux pseudo-éléments constituent les traits du bouton burger. */
     position: absolute;
     left: 0;
     width: 35px;
@@ -136,6 +141,7 @@
 
 .nav-toggle:checked + .nav-burger::before,
 .nav-toggle:checked + .nav-burger::after {
+    /* Au clic, les deux traits se croisent pour former une croix. */
     top: 9.5px;
     left: 0;
     width: 35px;
@@ -155,6 +161,7 @@
 /* ============================= */
 
 .nav-menu {
+    /* Le menu couvre l'écran sous la barre de navigation. */
     display: none;
 
     position: fixed;
@@ -182,6 +189,7 @@
 
 /* Affiche le menu quand on clique sur les deux traits */
 .nav-toggle:checked ~ .nav-menu {
+    /* Le sélecteur ~ cible le menu frère placé après l'input dans le HTML. */
     display: flex;
 }
 
@@ -221,12 +229,14 @@
 }
 
 @media (max-width: 699px) {
+    /* :has() vérifie si la barre contient actuellement une case cochée. */
     .site-navigation:has(.nav-toggle:checked) {
         min-height: 110px;
         background-color: #d6cdc2;
     }
 
     .nav-menu {
+        /* Le menu reste dans le flux de l'écran mais devient invisible avant l'ouverture. */
         display: flex;
         visibility: hidden;
         opacity: 0;
@@ -245,6 +255,7 @@
     }
 
     body:has(.nav-toggle:checked) {
+        /* :has() permet aussi de bloquer le défilement pendant l'ouverture du menu. */
         overflow: hidden;
     }
 
@@ -254,6 +265,7 @@
 }
 
 @keyframes subpage-nav-background {
+    /* Animation utilisée uniquement pour faire disparaître progressivement le fond. */
     from {
         background-color: #d6cdc2;
     }
@@ -264,6 +276,7 @@
 }
 
 @supports (animation-timeline: scroll()) {
+    /* Dépend du support navigateur : le fond change en fonction du défilement. */
     @media (max-width: 699px) {
         .subpage-header .site-navigation:not(:has(.nav-toggle:checked)) {
             animation: subpage-nav-background 1s linear both;
@@ -349,6 +362,7 @@
 /* ============================= */
 
 .about-image {
+    /* object-fit conserve les proportions sans déformer l'image pendant le redimensionnement. */
     display: block;
     width: 100%;
     height: 550px;
@@ -378,6 +392,7 @@
 /* ============================= */
 
 footer {
+    /* Trois colonnes : adresse large, horaires et liens sociaux. */
     display: grid;
     grid-template-columns: 1.7fr 1fr 1fr;
     align-items: start;
@@ -506,6 +521,7 @@ footer .footer-book-button:hover {
 /* ============================= */
 
 @media (min-width: 700px) {
+    /* Décalages négatifs/positifs utilisés pour aligner précisément les blocs du footer. */
     .footer-hours {
         margin-left: -55px;
     }

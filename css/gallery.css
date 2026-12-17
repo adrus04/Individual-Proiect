@@ -1,4 +1,5 @@
 .gallery-page {
+    /* Fond beige appliqué sur toute la galerie. */
     background-color: #d6cdc2;
 }
 
@@ -21,6 +22,7 @@
 }
 
 .gallery-grid {
+    /* La galerie passe de deux colonnes à une colonne sur mobile. */
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 70px;
@@ -31,6 +33,7 @@
 }
 
 .gallery-item img {
+    /* ratio 3/4 conserve des cartes verticales régulières. */
     display: block;
     width: 100%;
     aspect-ratio: 3 / 4;

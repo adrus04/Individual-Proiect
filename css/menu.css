@@ -29,6 +29,7 @@
 }
 
 .menu-category summary {
+    /* details/summary construit un accordéon sans JavaScript. */
     position: relative;
     display: flex;
     align-items: center;
@@ -45,6 +46,7 @@
 }
 
 .menu-category summary::after {
+    /* Trait horizontal du signe plus utilisé pour ouvrir chaque catégorie. */
     position: absolute;
     top: 50%;
     right: 0;
@@ -56,6 +58,7 @@
 }
 
 .menu-category summary::before {
+    /* Trait vertical : il pivote pour former un signe moins à l'ouverture. */
     position: absolute;
     top: 50%;
     right: 11.5px;
@@ -69,10 +72,12 @@
 }
 
 .menu-category[open] summary::before {
+    /* La rotation transforme le trait vertical en trait horizontal. */
     transform: translateY(-50%) rotate(-90deg);
 }
 
 @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    /* Animation native progressive, activée seulement si le navigateur la prend en charge. */
     .menu-category::details-content {
         height: 0;
         overflow: clip;
@@ -164,6 +169,7 @@
 }
 
 .dish-descriptions li {
+    /* Les puces personnalisées remplacent les puces standards de la liste. */
     position: relative;
     padding-left: 14px;
 }
@@ -186,6 +192,7 @@
 /* ============================= */
 
 @media (min-width: 700px) {
+    /* Sur grands écrans, les contenus deviennent plus larges et aérés. */
     .menu {
         padding: 55px 8% 130px;
     }

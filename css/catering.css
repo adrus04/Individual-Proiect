@@ -1,5 +1,6 @@
 .catering-page,
 .groups-page {
+    /* Couleur de fond commune aux pages traiteur et événements privés. */
     background-color: #d6cdc2;
     color: #2d2a27;
 }
@@ -12,6 +13,7 @@
 }
 
 .catering-content {
+    /* Centre le texte tout en limitant sa largeur pour une bonne lisibilité. */
     width: min(600px, 88%);
     margin: 0 auto;
     padding: 70px 0 20px;
@@ -41,6 +43,7 @@
 }
 
 @media (min-width: 900px) {
+    /* Décale légèrement le contenu des grands écrans vers la gauche. */
     .catering-content {
         margin-left: calc((100% - 600px) / 2 - 50px);
         margin-right: auto;
@@ -53,6 +56,7 @@
 }
 
 .catering-photos {
+    /* Deux colonnes égalisées sur ordinateur, puis une colonne sur mobile. */
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 120px;
