@@ -1,0 +1,324 @@
+
+/* ===== PAGE ABOUT ===== */
+
+.about-page {
+    background-color: #d6cdc2;
+}
+
+/* Change la couleur du menu lorsque le menu burger n'est pas ouvert */
+.about-page .subpage-header .site-navigation:not(:has(.nav-toggle:checked)) {
+    background-color: #d6cdc2;
+}
+
+/* Animation du fond du menu pendant le défilement sur mobile */
+@supports (animation-timeline: scroll()) {
+    @media (max-width: 699px) {
+        .about-page .subpage-header .site-navigation:not(:has(.nav-toggle:checked)) {
+            animation: subpage-nav-background 1s linear both;
+            animation-timeline: scroll(root);
+            animation-range: 0px 80px;
+        }
+    }
+}
+
+/* ===== CONTENU ===== */
+
+.about-page .inner-page {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Organisation des trois sections */
+.about-stories {
+    display: grid;
+    gap: 0;
+}
+
+/* Chaque section contient une image et un texte */
+.about-story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    min-height: 100vh;
+}
+
+/* Image : prend toute la hauteur de l'écran */
+.about-story img {
+    width: 100%;
+    height: 100vh;
+    display: block;
+    object-fit: cover; /* Remplit l'espace sans déformer l'image */
+}
+
+/* ===== TEXTES ===== */
+
+.about-story-copy {
+    width: min(500px, calc(100% - 80px)); /* Utilise 500px maximum */
+    margin: auto;
+    font-family: Arial, sans-serif;
+}
+
+.about-story-copy h2 {
+    margin-bottom: 28px;
+    color: #2d2a27;
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.3;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.about-story-copy p {
+    color: #2d2a27;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Inverse la position de l'image et du texte */
+.about-story--reverse img {
+    grid-column: 2; /* Place l'image dans la deuxième colonne */
+    grid-row: 1; /* Place l'image sur la première ligne */
+}
+
+.about-story--reverse .about-story-copy {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+
+/* ===== GRANDS ÉCRANS (700px et +) ===== */
+
+@media (min-width: 700px) {
+
+    .about-page {
+        --about-header-height: 172px; /* Variable pour la hauteur du header */
+    }
+
+    /* !important : force l'application d'une valeur CSS
+       face aux déclarations normales qui pourraient la remplacer.
+       Utilisé ici pour remplacer certaines règles du CSS général. */
+
+    /* Header fixe et transparent */
+    .about-page .subpage-header {
+        position: fixed !important; /* Garde le header en haut pendant le scroll */
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: var(--about-header-height) !important;
+        z-index: 20; /* Place le header au-dessus du contenu */
+        background: transparent !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    /* Aligne le logo et le menu au centre du header */
+    .about-page .subpage-header .site-navigation {
+        height: var(--about-header-height) !important;
+        padding: 0 4% !important;
+        align-items: center;
+        background: transparent !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    /* Laisse un espace pour ne pas cacher le contenu sous le header fixe */
+    .about-page .inner-page {
+        padding-top: calc(var(--about-header-height) + 80px);
+    }
+
+    /* Supprime les espacements inutiles du logo et du menu */
+    .about-page .subpage-header .Logo-wrapper,
+    .about-page .subpage-header .nav-menu {
+        height: auto !important;
+        margin: 0;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        align-self: center;
+    }
+
+    /* Les sections prennent leur hauteur selon leur contenu */
+    .about-story {
+        min-height: 0;
+    }
+
+    /* Les images remplissent la hauteur de leur section */
+    .about-story img {
+        height: auto;
+        max-height: 100%;
+        align-self: stretch;
+        object-fit: cover;
+    }
+
+    /* ===== PREMIÈRE SECTION ===== */
+
+    .about-story:first-child {
+        position: relative; /* Sert de référence pour placer le texte */
+    }
+
+    /* Place le texte à droite de la première image */
+    .about-story:first-child .about-story-copy {
+        position: absolute; /* Permet de placer le texte librement */
+        top: clamp(72px, 7vw, 112px); /* Valeur adaptée à la largeur de l'écran */
+        left: calc(50% + clamp(24px, 7.5vw, 145px));
+        width: min(420px, calc(50% - clamp(24px, 7.5vw, 145px) - 24px));
+        max-width: 420px;
+        margin: 0;
+    }
+
+    /* ===== TEXTES DES SECTIONS ===== */
+
+    .about-story-copy {
+        width: auto;
+        max-width: 585px;
+        margin: auto auto auto clamp(24px, 7.5vw, 145px);
+    }
+
+    /* ===== ESPACEMENT ENTRE LES SECTIONS ===== */
+
+    .about-stories {
+        grid-template-rows: 0.7fr 40px 1fr 342px 1fr;
+        /* La première section est légèrement plus courte. */
+        padding-bottom: 550px; /* Espace entre la dernière image et le footer */
+    }
+
+    /* Place chaque section sur une ligne précise de la grille */
+    .about-story:nth-child(1) { grid-row: 1; }
+    .about-story:nth-child(2) { grid-row: 3; }
+    .about-story:nth-child(3) { grid-row: 5; }
+
+    /* ===== DEUXIÈME SECTION ===== */
+
+    .about-story--reverse .about-story-copy {
+        display: flex;
+        flex-direction: column; /* Place les éléments les uns sous les autres */
+        justify-content: space-between; /* Répartit les éléments sur toute la hauteur */
+        align-self: stretch;
+        width: min(585px, calc(100% - 2 * clamp(24px, 13.6vw, 185px)));
+        max-width: none;
+        margin: 0 auto;
+    }
+
+    /* Supprime la marge du premier élément */
+    .about-story--reverse .about-story-copy > :first-child {
+        margin-top: 0;
+    }
+
+    /* Supprime la marge du dernier élément */
+    .about-story--reverse .about-story-copy > :last-child {
+        margin-bottom: 0;
+    }
+
+    /* ===== TITRES ET PARAGRAPHES ===== */
+
+    .about-story-copy h2 {
+        margin-bottom: clamp(18px, 1.8vw, 35px);
+        line-height: 1.4;
+    }
+
+    .about-story-copy p {
+        margin: 0 0 20px;
+        font-size: clamp(16px, 1.05vw, 20px);
+        line-height: 1.45;
+    }
+
+    /* Modifie les titres qui ne sont pas le premier élément */
+    .about-story--reverse .about-story-copy h2:not(:first-child) {
+        margin: clamp(20px, 1.7vw, 32px) 0 12px;
+    }
+
+    /* Taille des paragraphes de la deuxième section */
+    .about-story--reverse .about-story-copy p {
+        font-size: clamp(17px, 1.15vw, 22px);
+    }
+}
+
+
+/* ===== MOBILE (moins de 700px) ===== */
+
+@media (max-width: 699px) {
+
+    /* ===== HEADER ===== */
+
+    .about-page .subpage-header {
+        position: relative;
+        height: 150px;
+        min-height: 150px;
+        background-color: #d6cdc2;
+    }
+
+    .about-page .subpage-header .site-navigation {
+        height: 140px;
+        min-height: 140px;
+        padding: 12px 5%;
+        background-color: #d6cdc2;
+    }
+
+    /* Positionne le logo en haut à gauche */
+    .about-page .subpage-header .Logo-wrapper {
+        align-self: flex-start;
+        padding: 25px 0 0 10px;
+    }
+
+    /* ===== CONTENU ===== */
+
+    .about-page .inner-page {
+        width: 90%;
+        margin: 0 auto;
+        padding: 15px 0 60px;
+    }
+
+    /* Espace entre les sections et entre les images et les textes */
+    .about-stories,
+    .about-story {
+        gap: 45px;
+    }
+
+    /* Sur mobile, l'image et le texte sont placés verticalement */
+    .about-story {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    /* Remet l'image et le texte dans l'ordre normal */
+    .about-story--reverse img,
+    .about-story--reverse .about-story-copy {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    /* Images adaptées à la largeur du téléphone */
+    .about-story img {
+        width: 98%;
+        height: auto;
+        margin: 0 auto;
+        aspect-ratio: 1.31 / 1; /* Définit les proportions de l'image */
+    }
+
+    /* Texte */
+    .about-story-copy {
+        width: 98%;
+        margin: 0 auto;
+    }
+
+    /* ===== TITRES ===== */
+
+    .about-story-copy h2 {
+        margin-bottom: 28px;
+        font-size: 24px;
+        line-height: 1.35;
+    }
+
+    /* Espacement des titres supplémentaires de la deuxième section */
+    .about-story--reverse .about-story-copy h2:not(:first-child) {
+        margin: 55px 0 28px;
+        font-size: 24px;
+    }
+
+    /* ===== PARAGRAPHES ===== */
+
+    .about-story-copy p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.55;
+    }
+}

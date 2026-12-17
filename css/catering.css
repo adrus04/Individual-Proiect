@@ -1,0 +1,116 @@
+.catering-page,
+.groups-page {
+    background-color: #d6cdc2;
+    color: #2d2a27;
+}
+
+.catering-page .subpage-header,
+.catering-page .subpage-header .site-navigation,
+.groups-page .subpage-header,
+.groups-page .subpage-header .site-navigation {
+    background-color: #d6cdc2;
+}
+
+.catering-content {
+    width: min(600px, 88%);
+    margin: 0 auto;
+    padding: 70px 0 20px;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+.catering-content section:last-child p:last-child {
+    margin-bottom: 0;
+}
+
+.catering-content h1,
+.catering-content h2 {
+    margin-bottom: 22px;
+    font-size: 30px;
+    font-weight: 400;
+}
+
+.catering-content p {
+    margin-bottom: 18px;
+    font-size: 16px;
+}
+
+.catering-content a {
+    color: inherit;
+    text-underline-offset: 3px;
+}
+
+@media (min-width: 900px) {
+    .catering-content {
+        margin-left: calc((100% - 600px) / 2 - 50px);
+        margin-right: auto;
+    }
+
+    .catering-photos {
+        margin-left: 90px;
+        margin-right: auto;
+    }
+}
+
+.catering-photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 120px;
+    width: calc(100% - 240px);
+    margin: 0 auto 120px;
+}
+
+.catering-photos img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+@media (max-width: 699px) {
+    .catering-page .subpage-header,
+    .groups-page .subpage-header {
+        height: 150px;
+        min-height: 150px;
+    }
+
+    .catering-page .subpage-header .site-navigation,
+    .groups-page .subpage-header .site-navigation {
+        height: 140px;
+        min-height: 140px;
+    }
+
+    .catering-page .subpage-header .Logo-wrapper,
+    .groups-page .subpage-header .Logo-wrapper {
+        align-self: flex-start;
+        padding: 25px 0 0 10px;
+    }
+
+    .catering-content {
+        width: 88%;
+        padding: 15px 0 15px 0;
+    }
+
+    .catering-content h1,
+    .catering-content h2 {
+        font-size: 25px;
+    }
+
+    .catering-content p {
+        margin-bottom: 18px;
+        font-size: 14px;
+    }
+
+    .catering-photos {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        width: 90%;
+        margin-bottom: 60px;
+    }
+
+    .catering-photos img {
+        width: 98%;
+        aspect-ratio: 1 / 1;
+        margin: 0 auto;
+    }
+}

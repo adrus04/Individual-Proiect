@@ -1,0 +1,263 @@
+.menu-page .full-menu {
+    color: #2d2a27;
+    font-family: Arial, sans-serif;
+}
+
+.menu {
+    padding: 55px 5% 60px;
+    background-color: #d6cdc2;
+}
+
+.menu h2 {
+    margin-bottom: 42px;
+    color: #2d2a27;
+    font-size: 30px;
+    font-weight: 300;
+    text-align: center;
+}
+
+.menu-categories {
+    max-width: 1100px;
+    margin: 0 auto;
+    border-bottom: 1px solid rgba(45, 42, 39, 0.55);
+}
+
+.menu-category {
+    border-top: 1px solid rgba(45, 42, 39, 0.55);
+    color: #2d2a27;
+    font-family: Arial, sans-serif;
+}
+
+.menu-category summary {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 30px 40px 30px 0;
+    cursor: pointer;
+    font-size: 21px;
+    list-style: none;
+}
+
+.menu-category summary::-webkit-details-marker {
+    display: none;
+}
+
+.menu-category summary::after {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    content: "";
+    width: 24px;
+    height: 1px;
+    background-color: #2d2a27;
+    transform: translateY(-50%);
+}
+
+.menu-category summary::before {
+    position: absolute;
+    top: 50%;
+    right: 11.5px;
+    width: 1px;
+    height: 24px;
+    background-color: #2d2a27;
+    content: "";
+    transform: translateY(-50%);
+    transform-origin: center;
+    transition: transform 0.35s ease;
+}
+
+.menu-category[open] summary::before {
+    transform: translateY(-50%) rotate(-90deg);
+}
+
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .menu-category::details-content {
+        height: 0;
+        overflow: clip;
+        interpolate-size: allow-keywords;
+        transition: height 0.45s ease, content-visibility 0.45s allow-discrete;
+    }
+
+    .menu-category[open]::details-content {
+        height: auto;
+    }
+}
+
+.menu-category p {
+    padding: 0 0 10px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.pizza-note {
+    margin-bottom: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.pizza-note p {
+    margin-bottom: 8px;
+    padding: 0;
+}
+
+.menu-dish + .menu-dish {
+    margin-top: 35px;
+}
+
+.menu-drinks .menu-dish + .menu-dish {
+    margin-top: 8px;
+}
+
+.menu-drinks .dish-descriptions {
+    font-size: 13px;
+}
+
+.menu-dishes {
+    margin-left: clamp(55px, 15vw, 100px);
+    padding: 25px 0 55px;
+}
+
+.menu-page .menu-dishes {
+    margin-left: clamp(45px, 13vw, 85px);
+}
+
+.dish-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: baseline;
+    gap: 4px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.dish-heading h3 {
+    font-size: inherit;
+    font-weight: 700;
+}
+
+.dish-heading span {
+    flex-shrink: 0;
+    font-weight: 700;
+}
+
+.dish-heading span::before {
+    content: "— ";
+}
+
+.dish-descriptions {
+    margin: 12px 0 0;
+    padding-left: 22px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.dish-descriptions li + li {
+    margin-top: 8px;
+}
+
+.dish-descriptions {
+    padding-left: 0;
+    list-style: none;
+}
+
+.dish-descriptions li {
+    position: relative;
+    padding-left: 14px;
+}
+
+.dish-descriptions li::before {
+    position: absolute;
+    left: 0;
+    content: "•";
+    font-weight: 700;
+}
+
+.menu-footer-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ============================= */
+/* TABLETTE ET ORDINATEUR         */
+/* ============================= */
+
+@media (min-width: 700px) {
+    .menu {
+        padding: 55px 8% 130px;
+    }
+
+    .menu-categories {
+        max-width: 810px;
+    }
+
+    .menu h2 {
+        margin-bottom: 70px;
+        font-size: 34px;
+    }
+
+    .menu-category summary {
+        padding: 34px 40px 34px 0;
+        font-size: 22px;
+    }
+
+    .menu-dishes {
+        margin-left: 150px;
+        padding: 25px 0 70px;
+    }
+
+    .menu-page .menu-dishes {
+        margin-left: 135px;
+    }
+
+    .dish-heading {
+        justify-content: flex-start;
+        align-items: baseline;
+        gap: 5px;
+        font-size: 14px;
+    }
+
+    .dish-heading h3 {
+        font-weight: 700;
+    }
+
+    .dish-descriptions {
+        margin-top: 12px;
+        font-size: 13px;
+    }
+
+    .dish-descriptions li + li {
+        margin-top: 4px;
+    }
+
+    .menu-footer-image {
+        height: 39vw;
+        max-height: 700px;
+        object-fit: cover;
+        object-position: center;
+    }
+}
+
+@media (max-width: 699px) {
+    .menu-page .subpage-header {
+        height: 100px;
+        min-height: 100px;
+    }
+
+    .menu-page .menu {
+        padding-top: 90px;
+    }
+}
+
+@supports (animation-timeline: scroll()) {
+    @media (min-width: 700px) {
+        .menu-page .subpage-header .site-navigation {
+            animation: subpage-nav-background 1s linear both;
+            animation-timeline: scroll(root);
+            animation-range: 0px 80px;
+        }
+    }
+}
