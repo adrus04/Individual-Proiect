@@ -1,6 +1,5 @@
 .menu-page .full-menu {
     color: #2d2a27;
-    font-family: Arial, sans-serif;
 }
 
 .menu {
@@ -25,7 +24,6 @@
 .menu-category {
     border-top: 1px solid rgba(45, 42, 39, 0.55);
     color: #2d2a27;
-    font-family: Arial, sans-serif;
 }
 
 .menu-category summary {
@@ -192,7 +190,7 @@
 /* TABLETTE ET ORDINATEUR         */
 /* ============================= */
 
-@media (min-width: 700px) {
+@media (min-width: 1025px) {
     /* Réglages desktop : les propriétés générales sont agrandies ou espacées davantage. */
     /* Sur grands écrans, les contenus deviennent plus larges et aérés. */
     .menu {
@@ -250,7 +248,7 @@
     }
 }
 
-@media (max-width: 699px) {
+@media (max-width: 1024px) {
     .menu-page .subpage-header {
         height: 100px;
         min-height: 100px;
@@ -262,7 +260,7 @@
 }
 
 @supports (animation-timeline: scroll()) {
-    @media (min-width: 700px) {
+    @media (min-width: 1025px) {
         .menu-page .subpage-header .site-navigation {
             animation: subpage-nav-background 1s linear both;
             animation-timeline: scroll(root);

@@ -24,7 +24,6 @@
     width: min(680px, 78%);
     margin: 0 auto;
     padding: 75px 0 30px;
-    font-family: Arial, sans-serif;
     font-size: 17px;
     line-height: 1.5;
 }
@@ -126,7 +125,7 @@
     height: auto;
 }
 
-@media (max-width: 699px) {
+@media (max-width: 1024px) {
     /* Ajustements mobiles : les blocs deviennent plus étroits et les photos passent en colonne. */
     .takeaway-page .subpage-header {
         height: 100px;

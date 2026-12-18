@@ -18,7 +18,6 @@
     width: min(600px, 88%);
     margin: 0 auto;
     padding: 70px 0 20px;
-    font-family: Arial, sans-serif;
     line-height: 1.6;
 }
 
@@ -43,7 +42,7 @@
     text-underline-offset: 3px;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1025px) {
     /* Décale légèrement le contenu des grands écrans vers la gauche. */
     .catering-content {
         margin-left: calc((100% - 600px) / 2 - 50px);
@@ -72,7 +71,7 @@
     object-fit: cover;
 }
 
-@media (max-width: 699px) {
+@media (max-width: 1024px) {
     .catering-page .subpage-header,
     .groups-page .subpage-header {
         height: 150px;

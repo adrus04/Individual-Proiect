@@ -2,7 +2,6 @@
     /* Couleurs et police communes à toute la page de contact. */
     background-color: #d6cdc2;
     color: #2d2a27;
-    font-family: Arial, sans-serif;
 }
 
 .contact-page .subpage-header,
@@ -10,7 +9,7 @@
     background-color: #d6cdc2;
 }
 
-@media (max-width: 699px) {
+@media (max-width: 1024px) {
     .contact-page .subpage-header {
         height: 150px;
         min-height: 150px;
@@ -92,7 +91,7 @@
     object-position: center;
 }
 
-@media (max-width: 699px) {
+@media (max-width: 1024px) {
     /* Ajustements mobiles : ces valeurs remplacent celles déclarées pour tous les écrans. */
     .contact-content {
         margin-top: 0;

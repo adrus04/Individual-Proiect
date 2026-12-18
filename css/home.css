@@ -5,6 +5,20 @@
     box-sizing: border-box;
 }
 
+body {
+    font-family: "freight-sans-pro", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+summary {
+    font-family: "utile-display", sans-serif;
+}
+
 /* ============================= */
 /* HEADER                         */
 /* ============================= */
@@ -75,8 +89,8 @@
 
 .Logo-wrapper {
     position: relative;
-    z-index: 22;
-    padding: 10px 0 0 10px;
+    z-index: 1;
+    padding: 0;
 
     display: flex;
     align-items: center;
@@ -86,7 +100,7 @@
 
 .logo {
     display: block;
-    width: 140px;
+    width: 180px;
     height: auto;
 }
 
@@ -184,7 +198,6 @@
     gap: 35px;
     padding: 20px 4% 35px;
 
-    font-family: Arial, sans-serif;
 }
 
 /* Affiche le menu quand on clique sur les deux traits */
@@ -197,7 +210,6 @@
 .nav-menu a {
     color: #2d2a27;
     text-decoration: none;
-    font-family: Arial, sans-serif;
     font-size: 36px;
 }
 
@@ -221,6 +233,7 @@
 .nav-menu .nav-instagram {
     display: flex;
     align-items: center;
+    padding: 0 10px;
 }
 
 .nav-instagram svg {
@@ -228,7 +241,7 @@
     height: 28px;
 }
 
-@media (max-width: 699px) {
+@media (max-width: 1024px) {
     /* :has() vérifie si la barre contient actuellement une case cochée. */
     .site-navigation:has(.nav-toggle:checked) {
         min-height: 110px;
@@ -277,7 +290,7 @@
 
 @supports (animation-timeline: scroll()) {
     /* Dépend du support navigateur : le fond change en fonction du défilement. */
-    @media (max-width: 699px) {
+    @media (max-width: 1024px) {
         .subpage-header .site-navigation:not(:has(.nav-toggle:checked)) {
             animation: subpage-nav-background 1s linear both;
             animation-timeline: scroll(root);
@@ -285,7 +298,7 @@
         }
     }
 
-    @media (min-width: 700px) {
+    @media (min-width: 1025px) {
         .subpage-header .site-navigation:not(:has(.nav-toggle:checked)) {
             animation: subpage-nav-background 1s linear both;
             animation-timeline: scroll(root);
@@ -458,7 +471,7 @@ footer .footer-book-button:hover {
     color: #2d2a27;
 }
 
-@media (max-width: 699px) {
+@media (max-width: 1024px) {
     /* Overrides responsive : ces règles remplacent uniquement les valeurs générales sur mobile. */
     .about + .menu {
         padding-top: 75px;
@@ -521,7 +534,7 @@ footer .footer-book-button:hover {
 /* TABLETTE ET ORDINATEUR         */
 /* ============================= */
 
-@media (min-width: 700px) {
+@media (min-width: 1025px) {
     /* Décalages négatifs/positifs utilisés pour aligner précisément les blocs du footer. */
     .footer-hours {
         margin-left: -55px;
@@ -557,7 +570,7 @@ footer .footer-book-button:hover {
 
     /* LOGO : plus petit */
     .logo {
-        width: 190px;
+        width: 180px;
         padding: 0 0 0 10px;
     }
 
@@ -577,7 +590,7 @@ footer .footer-book-button:hover {
     .nav-menu .nav-button {
         padding: 15px 18px;
         margin-left: 5px;
-        font-size: 12px;
+        font-size: 10px;
     }
 
     /* CACHE LE MENU BURGER */
@@ -596,6 +609,7 @@ footer .footer-book-button:hover {
         background-color: transparent;
 
         display: flex;
+        flex: 1;
         flex-direction: row;
 
         justify-content: flex-end;
@@ -603,14 +617,15 @@ footer .footer-book-button:hover {
 
         flex-wrap: nowrap;
 
-        gap: 12px 22px;
-        padding: 0;
+        gap: 12px 20px;
+        padding: 15px 10px 0 0;
         z-index: auto;
     }
 
     /* LIENS */
     .nav-menu a {
         font-size: 16px;
+        white-space: nowrap;
     }
 
     .nav-menu a[aria-current="page"] {
@@ -621,9 +636,10 @@ footer .footer-book-button:hover {
 
     /* BOUTON BOOK A TABLE */
     .nav-menu .nav-button {
-        padding: 17px 20px;
+        width: 125px;
+        padding: 14px 17px;
         margin-left: 5px;
-        font-size: 13px;
+        font-size: 12px;
     }
 
     /* SECTION ACCUEIL */

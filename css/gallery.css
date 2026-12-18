@@ -40,7 +40,7 @@
     object-fit: cover;
 }
 
-@media (max-width: 699px) {
+@media (max-width: 1024px) {
     /* Override responsive : la galerie passe d'une disposition à deux colonnes à une colonne. */
     .gallery-page .subpage-header {
         height: 150px;
